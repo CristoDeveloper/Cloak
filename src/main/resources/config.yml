@@ -1,10 +1,10 @@
-# IslandHide Configuration
+# Cloak Configuration
 # Author: crxsto (net.solryn)
 # Version: 1.0.0
 
 settings:
   debug: false
-  prefix: "&8[&bIslandHide&8] "
+  prefix: "&8[&bCloak&8] "
   check-updates: true
 
 hiding:
@@ -12,17 +12,37 @@ hiding:
     enabled: true
     # Mode can be WHITELIST or BLACKLIST
     mode: BLACKLIST
-    # Regex is supported
-    list:
-      - "^/plugins"
-      - "^/pl"
-      - "^/bukkit:.*"
-      - "^/minecraft:.*"
-      - "^/version"
-      - "^/about"
-      - "^/icanhasbukkit"
+    # If true, any command that doesn't exist on the server will show the block-message below.
+    override-unknown-command: false
     # Message to send when a command is blocked. Set to "" to send nothing (or default unknown command message if possible)
     block-message: "&fUnknown command. Type \"/help\" for help."
+
+    # Regex is supported 
+    # Groups for command hiding. 
+    # Players get the group with the highest priority they have permission for (cloak.group.<name>)
+    # The 'default' group is used if no other group matches.
+    groups:
+      default:
+        priority: 0
+        commands:
+          - "^/cloak"
+          - "^/plugins"
+          - "^/pl"
+          - "^/bukkit:.*"
+          - "^/minecraft:.*"
+          - "^/version"
+          - "^/about"
+          - "^/icanhasbukkit"
+      vip:
+        priority: 1
+        extends: default
+        commands:
+          - "/ec"
+      mvp:
+        priority: 2
+        extends: vip
+        commands:
+          - "/craft"
     
   plugins:
     enabled: true
@@ -30,15 +50,10 @@ hiding:
     block-tab-complete: true
     # Message when trying to tab complete blocked commands (rarely visible depending on client)
     block-message: ""
-
-  brand:
-    enabled: true
-    # The brand shown in F3 debug screen (top left)
-    value: "Paper 1.21" 
     
   server-list:
     enabled: true
-    motd: "&bIslandHide Server"
+    motd: "&bCloak Server"
     # Hide player count or sample
     hide-players: false
     # Set to -1 to disable

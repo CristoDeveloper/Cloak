@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "net.solryn"
-version = "1.0.0-SNAPSHOT"
+// version = "1.0.0-SNAPSHOT" // Removed to use version from plugin.yml
 
 repositories {
     mavenCentral()
@@ -16,7 +16,8 @@ repositories {
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:1.21.1-R0.1-SNAPSHOT")
-    compileOnly("net.dmulloy2:ProtocolLib:5.4.0")
+    // compileOnly("net.dmulloy2:ProtocolLib:5.4.0") // Removed ProtocolLib dependency
+    implementation("io.netty:netty-all:4.1.109.Final") // Explicitly add Netty
     
     // Testing
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
@@ -41,15 +42,11 @@ tasks {
     shadowJar {
         archiveClassifier.set("")
         // Relocate dependencies if we add any shaded ones later
-        // relocate("co.aikar.commands", "net.solryn.islandhide.acf")
+        // relocate("co.aikar.commands", "net.solryn.cloak.acf")
     }
     
     processResources {
-        val props = mapOf("version" to version)
-        inputs.properties(props)
         filteringCharset = "UTF-8"
-        filesMatching("plugin.yml") {
-            expand(props)
-        }
+        // Version expansion is now handled directly by plugin.yml
     }
 }

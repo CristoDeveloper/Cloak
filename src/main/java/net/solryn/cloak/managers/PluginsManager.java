@@ -1,14 +1,14 @@
-package net.solryn.islandhide.managers;
+package net.solryn.cloak.managers;
 
-import net.solryn.islandhide.IslandHide;
-import net.solryn.islandhide.listeners.PluginListener;
+import net.solryn.cloak.Cloak;
+import net.solryn.cloak.listeners.PluginListener;
 import org.bukkit.event.HandlerList;
 
 public class PluginsManager extends Manager {
 
     private PluginListener listener;
 
-    public PluginsManager(IslandHide plugin) {
+    public PluginsManager(Cloak plugin) {
         super(plugin);
     }
 
@@ -32,3 +32,4 @@ public class PluginsManager extends Manager {
     public void reload() {
     }
 }
+

@@ -1,11 +1,11 @@
-package net.solryn.islandhide.managers;
+package net.solryn.cloak.managers;
 
-import net.solryn.islandhide.IslandHide;
+import net.solryn.cloak.Cloak;
 import org.bukkit.configuration.file.FileConfiguration;
 
 public class ConfigManager extends Manager {
 
-    public ConfigManager(IslandHide plugin) {
+    public ConfigManager(Cloak plugin) {
         super(plugin);
     }
 
@@ -31,6 +31,10 @@ public class ConfigManager extends Manager {
     public boolean isCommandHidingEnabled() {
         return getConfig().getBoolean("hiding.commands.enabled", true);
     }
+
+    public boolean isOverrideUnknownCommandEnabled() {
+        return getConfig().getBoolean("hiding.commands.override-unknown-command", false);
+    }
     
     public boolean isPluginHidingEnabled() {
         return getConfig().getBoolean("hiding.plugins.enabled", true);
@@ -44,3 +48,4 @@ public class ConfigManager extends Manager {
         return getConfig().getBoolean("security.anti-mod-detection", true);
     }
 }
+

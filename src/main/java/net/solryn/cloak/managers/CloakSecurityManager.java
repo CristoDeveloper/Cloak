@@ -1,14 +1,14 @@
-package net.solryn.islandhide.managers;
+package net.solryn.cloak.managers;
 
-import net.solryn.islandhide.IslandHide;
-import net.solryn.islandhide.listeners.SecurityListener;
+import net.solryn.cloak.Cloak;
+import net.solryn.cloak.listeners.SecurityListener;
 import org.bukkit.event.HandlerList;
 
-public class IslandSecurityManager extends Manager {
+public class CloakSecurityManager extends Manager {
 
     private SecurityListener listener;
 
-    public IslandSecurityManager(IslandHide plugin) {
+    public CloakSecurityManager(Cloak plugin) {
         super(plugin);
     }
 
@@ -32,3 +32,4 @@ public class IslandSecurityManager extends Manager {
     public void reload() {
     }
 }
+

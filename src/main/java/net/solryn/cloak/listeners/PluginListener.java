@@ -1,8 +1,8 @@
-package net.solryn.islandhide.listeners;
+package net.solryn.cloak.listeners;
 
 import com.destroystokyo.paper.event.server.AsyncTabCompleteEvent;
-import net.solryn.islandhide.IslandHide;
-import net.solryn.islandhide.managers.ConfigManager;
+import net.solryn.cloak.Cloak;
+import net.solryn.cloak.managers.ConfigManager;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -10,16 +10,16 @@ import org.bukkit.event.Listener;
 
 public class PluginListener implements Listener {
 
-    private final IslandHide plugin;
+    private final Cloak plugin;
 
-    public PluginListener(IslandHide plugin) {
+    public PluginListener(Cloak plugin) {
         this.plugin = plugin;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onTabComplete(AsyncTabCompleteEvent event) {
         if (!(event.getSender() instanceof Player player)) return;
-        if (player.hasPermission("islandhide.bypass.plugins")) return;
+        if (player.hasPermission("Cloak.bypass.plugins")) return;
 
         ConfigManager config = plugin.getConfigManager();
         if (!config.isPluginHidingEnabled()) return;
@@ -45,3 +45,4 @@ public class PluginListener implements Listener {
                cmd.equals("/icanhasbukkit");
     }
 }
+

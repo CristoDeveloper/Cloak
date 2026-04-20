@@ -1,11 +1,11 @@
-package net.solryn.islandhide.managers;
+package net.solryn.cloak.managers;
 
-import net.solryn.islandhide.IslandHide;
+import net.solryn.cloak.Cloak;
 
 public abstract class Manager {
-    protected final IslandHide plugin;
+    protected final Cloak plugin;
 
-    public Manager(IslandHide plugin) {
+    public Manager(Cloak plugin) {
         this.plugin = plugin;
     }
 
@@ -13,3 +13,4 @@ public abstract class Manager {
     public abstract void onDisable();
     public abstract void reload();
 }
+

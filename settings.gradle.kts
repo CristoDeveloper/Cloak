@@ -1,1 +1,1 @@
-rootProject.name = "IslandHide"
+rootProject.name = "Cloak"

@@ -1,7 +1,7 @@
-# IslandHide API
+# Cloak API
 
 ## Overview
-Entry point: `net.solryn.islandhide.api.IslandHideAPI`
+Entry point: `net.solryn.cloak.api.CloakAPI`
 
 ## Metodi
 
@@ -16,7 +16,7 @@ Ritorna `true` se il comando risulta bloccato dalla configurazione attiva.
 
 Esempio:
 ```java
-boolean hidden = IslandHideAPI.isCommandHidden("/plugins");
+boolean hidden = CloakAPI.isCommandHidden("/plugins");
 ```
 
 ### reload
@@ -30,7 +30,7 @@ Ricarica il file `config.yml`.
 
 Esempio:
 ```java
-IslandHideAPI.reload();
+CloakAPI.reload();
 ```
 
 ## Note

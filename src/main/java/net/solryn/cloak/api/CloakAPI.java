@@ -1,20 +1,20 @@
-package net.solryn.islandhide.api;
+package net.solryn.cloak.api;
 
-import net.solryn.islandhide.IslandHide;
+import net.solryn.cloak.Cloak;
 
 /**
- * Public API for IslandHide plugin.
+ * Public API for Cloak plugin.
  * This class provides access to plugin functionalities for external developers.
  */
-public class IslandHideAPI {
+public class CloakAPI {
 
-    private static IslandHide plugin;
+    private static Cloak plugin;
 
     /**
      * Internal use only. Sets the plugin instance.
      * @param instance The plugin instance.
      */
-    public static void setPlugin(IslandHide instance) {
+    public static void setPlugin(Cloak instance) {
         plugin = instance;
     }
 
@@ -37,3 +37,4 @@ public class IslandHideAPI {
         }
     }
 }
+

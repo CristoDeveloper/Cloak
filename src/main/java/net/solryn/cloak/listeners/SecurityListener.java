@@ -1,7 +1,7 @@
-package net.solryn.islandhide.listeners;
+package net.solryn.cloak.listeners;
 
-import net.solryn.islandhide.IslandHide;
-import net.solryn.islandhide.managers.ConfigManager;
+import net.solryn.cloak.Cloak;
+import net.solryn.cloak.managers.ConfigManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.event.EventHandler;
@@ -12,9 +12,9 @@ import java.util.List;
 
 public class SecurityListener implements Listener {
 
-    private final IslandHide plugin;
+    private final Cloak plugin;
 
-    public SecurityListener(IslandHide plugin) {
+    public SecurityListener(Cloak plugin) {
         this.plugin = plugin;
     }
 
@@ -37,3 +37,4 @@ public class SecurityListener implements Listener {
         }
     }
 }
+

@@ -1,4 +1,4 @@
-# IslandHide
+# Cloak
 
 Plugin Minecraft per Paper 1.21+ che nasconde comandi e informazioni sensibili del server.
 
@@ -14,13 +14,13 @@ gradle clean shadowJar
 
 Output:
 ```
-build/libs/IslandHide-1.0.0-SNAPSHOT.jar
+build/libs/Cloak-1.0.0-SNAPSHOT.jar
 ```
 
 ## Installazione
 1. Copia il JAR in `plugins/`
 2. Avvia il server
-3. Modifica `plugins/IslandHide/config.yml`
+3. Modifica `plugins/Cloak/config.yml`
 4. Riavvia o ricarica
 
 ## Configurazione
@@ -34,11 +34,11 @@ Sezioni principali:
 - `security`: blocco canali client-mod
 
 ## Permessi
-- `islandhide.admin`: bypass totale e gestione
-- `islandhide.bypass.commands`: bypass blocco comandi
-- `islandhide.bypass.plugins`: bypass blocco plugin
+- `cloak.admin`: bypass totale e gestione
+- `cloak.bypass.commands`: bypass blocco comandi
+- `cloak.bypass.plugins`: bypass blocco plugin
 
 ## API
-La API pubblica è disponibile in [IslandHideAPI](file:///c:/Users/azzol/Downloads/Plugins/IslandHide/src/main/java/net/solryn/islandhide/api/IslandHideAPI.java).
+La API pubblica è disponibile in `net.solryn.cloak.api.CloakAPI`.
 
 Vedi anche `docs/API.md`.
